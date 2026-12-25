@@ -1,0 +1,149 @@
+.page {
+  width: 100%;
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 1.75rem 1.5rem 4rem;
+}
+
+.page > section {
+  margin-top: 3rem;
+}
+
+.page > section > h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.55rem;
+  font-weight: 720;
+  color: var(--brand-strong);
+}
+
+.page > section > p {
+  max-width: 46rem;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  gap: 1.5rem 3rem;
+  align-items: start;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  color: var(--text-muted);
+}
+
+.breadcrumb a {
+  color: inherit;
+}
+
+.hero h1 {
+  margin: 0.2rem 0 0;
+  font-size: min(clamp(2.1rem, 4.8vw, 3.2rem), 13vw);
+  font-weight: 760;
+  color: var(--brand-strong);
+  overflow-wrap: anywhere;
+}
+
+.identity {
+  margin: 0.35rem 0 0;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+.verdict {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.9rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 680;
+}
+
+.verdict span {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15);
+}
+
+.summary {
+  max-width: 42rem;
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+  font-size: 1.06rem;
+}
+
+.summary li {
+  margin-block: 0.3rem;
+}
+
+.doubts {
+  max-width: 46rem;
+  margin-top: 1.4rem;
+  padding: 0.8rem 1.1rem;
+  border-left: 4px solid var(--danger);
+  background: var(--notice-bg);
+}
+
+.doubts ul {
+  margin: 0.3rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.doubts li {
+  margin-block: 0.25rem;
+}
+
+.standing {
+  max-width: 46rem;
+  margin: 1.4rem 0 1rem;
+  padding: 0.7rem 1.1rem;
+  border-left: 4px solid var(--notice-border);
+  background: var(--notice-bg);
+}
+
+.calculatedAt {
+  margin: 2.5rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 52rem) {
+  .page {
+    padding: 1.25rem 1rem 3rem;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page > section {
+    margin-top: 2.4rem;
+  }
+}
+
+/* Kâğıtta ilk sayfa panoya asılacak kısımdır: sonuç, uyarı ve harita. */
+@media print {
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: 1.5rem;
+  }
+
+  .page > section {
+    margin-top: 1.5rem;
+  }
+
+  .page > section > h2 {
+    break-after: avoid;
+  }
+}

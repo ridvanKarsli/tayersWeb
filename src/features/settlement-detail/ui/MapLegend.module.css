@@ -1,0 +1,72 @@
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.legend li > span {
+  flex: none;
+}
+
+.lines {
+  display: grid;
+  gap: 2px;
+  width: 1.4rem;
+}
+
+.lines span {
+  height: 3px;
+  border-radius: 2px;
+}
+
+.track {
+  width: 1.6rem;
+  height: 7px;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(90deg, #ffffff 0 5px, transparent 5px 9px) center / 100% 2px no-repeat,
+    #5a6661;
+}
+
+.critical {
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 3px solid;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.area {
+  width: 1rem;
+  height: 0.9rem;
+  border: 1.5px solid #2f5d50;
+  border-radius: 2px;
+  background: rgb(47 93 80 / 0.2);
+}
+
+.forest {
+  width: 1.2rem;
+  height: 0.8rem;
+  border-radius: 2px;
+  background: var(--map-forest);
+  opacity: 0.75;
+}
+
+@media (forced-colors: active) {
+  .forest,
+  .track,
+  .area {
+    forced-color-adjust: none;
+  }
+}

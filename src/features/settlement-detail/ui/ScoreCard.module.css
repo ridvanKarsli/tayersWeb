@@ -1,0 +1,136 @@
+/* Sayfanın tek büyük öğesi. */
+.card {
+  padding: 1.2rem 1.35rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
+}
+
+.card h2 {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variation-settings: "wdth" 100;
+  letter-spacing: 0;
+}
+
+.value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.25rem;
+  margin: 0.2rem 0 0.8rem;
+  font-size: 3.5rem;
+  font-weight: 760;
+  line-height: 1;
+}
+
+.max {
+  color: var(--text-muted);
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.value strong {
+  margin-left: auto;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.scale {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  height: 0.8rem;
+}
+
+.scale span {
+  flex-basis: 0;
+  opacity: 0.45;
+}
+
+.scale .current {
+  opacity: 1;
+}
+
+.scale span:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.scale span:last-of-type {
+  border-radius: 0 4px 4px 0;
+}
+
+/* Puanın yeri: ölçeğin üstünde ince bir iğne. */
+.scale i {
+  position: absolute;
+  top: -0.35rem;
+  bottom: -0.35rem;
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--text);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.limits {
+  position: relative;
+  height: 1.2rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.limits li {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.limits li:first-child {
+  transform: none;
+}
+
+.limits li:last-child {
+  transform: translateX(-100%);
+}
+
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1rem;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.names li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.names li > span:first-child {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 2px;
+}
+
+.names [aria-current] {
+  color: var(--text);
+  font-weight: 680;
+}
+
+@media (forced-colors: active) {
+  .scale i {
+    forced-color-adjust: none;
+    background: CanvasText;
+    box-shadow: 0 0 0 2px Canvas;
+  }
+}

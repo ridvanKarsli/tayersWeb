@@ -1,0 +1,102 @@
+.section p {
+  max-width: 46rem;
+}
+
+.incomplete {
+  padding: 0.7rem 1rem;
+  border-left: 4px solid var(--notice-border);
+  background: var(--notice-bg);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table thead th {
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.table tbody th,
+.table tfoot th {
+  width: 52%;
+  padding: 0.7rem 1.5rem 0.7rem 0;
+  font-weight: 640;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table tbody tr {
+  border-bottom: 1px solid var(--border);
+}
+
+.table td {
+  padding: 0.7rem 0;
+  vertical-align: top;
+}
+
+.hint {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  font-weight: 400;
+}
+
+.points {
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.points span {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+/* Rayın uzunluğu bölümün ağırlığını, dolusu alınan puanı gösterir. */
+.meter {
+  display: block;
+  height: 0.7rem;
+  margin-top: 0.35rem;
+  border-radius: 3px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+}
+
+@media (max-width: 40rem) {
+  .table tbody th,
+  .table tfoot th,
+  .table td {
+    display: block;
+    width: auto;
+    padding-right: 0;
+  }
+
+  .table tbody th {
+    padding-bottom: 0;
+  }
+
+  .table td {
+    padding-top: 0.3rem;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tr {
+    display: block;
+  }
+}

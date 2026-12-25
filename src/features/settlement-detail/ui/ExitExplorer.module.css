@@ -1,0 +1,29 @@
+.map {
+  position: relative;
+  height: min(72dvh, 38rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  overflow: hidden;
+}
+
+.warning {
+  margin: 0.8rem 0 0;
+  font-weight: 640;
+}
+
+@media (max-width: 52rem) {
+  .map {
+    height: 62dvh;
+    margin-inline: -1rem;
+    border-inline: 0;
+    border-radius: 0;
+  }
+}
+
+@media print {
+  .map {
+    height: auto;
+    border: 0;
+    border-radius: 0;
+  }
+}

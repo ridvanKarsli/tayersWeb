@@ -1,0 +1,81 @@
+.figure {
+  max-width: 46rem;
+  margin: 1.2rem 0 0;
+}
+
+.figure figcaption {
+  margin-bottom: 1.6rem;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.columns {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 8.5rem;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--border-strong);
+  list-style: none;
+}
+
+.columns li {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+}
+
+.column {
+  width: 100%;
+  border-radius: 3px 3px 0 0;
+  opacity: 0.55;
+}
+
+.columns li:hover .column {
+  opacity: 0.8;
+}
+
+.own .column {
+  opacity: 1;
+  /* Kısa sütunda da yer belli olsun. */
+  min-height: 4px;
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
+}
+
+.own::before {
+  content: "";
+  position: absolute;
+  top: -1.1rem;
+  left: 50%;
+  border: 0.42rem solid transparent;
+  border-top: 0.6rem solid var(--text);
+  transform: translateX(-50%);
+}
+
+.axis {
+  position: relative;
+  height: 1.4rem;
+  margin: 0.3rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.axis li {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.axis li:first-child {
+  transform: none;
+}
+
+.axis li:last-child {
+  transform: translateX(-100%);
+}
