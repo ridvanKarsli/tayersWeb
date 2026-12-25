@@ -1,0 +1,270 @@
+/*
+ * Giriş: tam genişlik harita, solda onun üstünde tek kart gibi duran soru, arama ve lejant. Dar
+ * ekranda sıra: soru ve arama, harita, lejant. Kart ölçüleri OverviewMap.tsx ile aynıdır.
+ */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template: 1fr auto auto 1fr / 26rem;
+  min-height: min(42rem, calc(100dvh - var(--header-height) - 5rem));
+  padding: 1.5rem max(1.5rem, calc((100% - 76rem) / 2 + 1.5rem));
+  border-bottom: 1px solid var(--border);
+  isolation: isolate;
+}
+
+.map {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+
+.intro,
+.controls {
+  padding-inline: 1.6rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
+}
+
+.intro {
+  z-index: 2;
+  grid-row: 2;
+  padding-block: 1.6rem 1.2rem;
+  border-bottom: 0;
+  border-radius: var(--radius-l) var(--radius-l) 0 0;
+  /* İki parçanın birleştiği yerde gölge görünmez; öneri listesi alttan taşabilir. */
+  box-shadow: 0 -6px 18px rgb(17 35 30 / 0.06);
+}
+
+.controls {
+  z-index: 1;
+  grid-row: 3;
+  display: grid;
+  gap: 1rem;
+  padding-block: 0 1.4rem;
+  border-top: 0;
+  border-radius: 0 0 var(--radius-l) var(--radius-l);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.75rem, 2.6vw, 2.3rem);
+  font-weight: 760;
+  color: var(--brand-strong);
+}
+
+.lead {
+  margin: 0.6rem 0 1.1rem;
+  color: var(--text-muted);
+}
+
+.legend {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.legend figcaption {
+  margin-bottom: 0.5rem;
+  font-weight: 640;
+}
+
+/* Basamaklar bir şerit: renkler yan yana, aralıkları altında. */
+.ramp {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  font-variation-settings: "wdth" 86;
+  line-height: 1.25;
+}
+
+.ramp li {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+}
+
+.ramp span {
+  height: 0.8rem;
+}
+
+.ramp li:first-child span {
+  border-radius: 4px 0 0 4px;
+}
+
+.ramp li:last-child span {
+  border-radius: 0 4px 4px 0;
+}
+
+.note {
+  margin: 0.7rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+/* Üzerine gelinen ya da dokunulan ilin özeti. */
+.card {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 2.75rem;
+  width: min(21rem, calc(100% - 2.5rem));
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
+}
+
+.cardName {
+  margin: 0 0 0.3rem;
+  font-size: 1.25rem;
+  font-weight: 720;
+  color: var(--brand-strong);
+}
+
+.cardFacts {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.cardFacts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cardFacts dt {
+  color: var(--text-muted);
+}
+
+.cardFacts dd {
+  margin: 0;
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cardFacts dd span {
+  margin-left: 0.5rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.cardLink {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-weight: 640;
+}
+
+/* Genel sayılar: kart değil, tek şerit; sayı büyük ve dar, açıklaması altında. */
+.totals {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 1.8rem 1.5rem;
+}
+
+.total {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.2rem;
+  padding: 0 1.4rem;
+  border-left: 1px solid var(--border);
+}
+
+.total:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.total dt {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.total dd {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 720;
+  line-height: 1.05;
+  color: var(--brand-strong);
+}
+
+@media (max-width: 52rem) {
+  .hero {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .intro,
+  .controls {
+    padding-inline: 1rem;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .intro {
+    position: relative;
+  }
+
+  .controls {
+    padding-block: 1rem;
+  }
+
+  .map {
+    position: relative;
+    z-index: 0;
+    /* Türkiye'nin en-boy oranına yakın: harita denizle dolu bir kutu gibi durmaz. */
+    height: clamp(13rem, 56vw, 26rem);
+    border-block: 1px solid var(--border);
+  }
+
+  .card {
+    position: static;
+    width: auto;
+    margin: 0 1rem 1rem;
+    border: 1px solid var(--border);
+    box-shadow: none;
+  }
+
+  .totals {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+    row-gap: 1.4rem;
+    padding: 1.4rem 1rem;
+  }
+
+  .total {
+    padding-inline: 0 1rem;
+    border-left: 0;
+  }
+}
+
+@media print {
+  .hero {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .map {
+    position: static;
+    height: auto;
+  }
+
+  .intro,
+  .controls {
+    padding: 0.5rem 0;
+    border: 0;
+    box-shadow: none;
+  }
+}
