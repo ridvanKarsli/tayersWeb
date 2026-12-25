@@ -1,0 +1,189 @@
+.page {
+  width: 100%;
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+.page h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 760;
+  color: var(--brand-strong);
+}
+
+.lead {
+  margin: 0.7rem 0 0;
+  font-size: 1.18rem;
+}
+
+.standing {
+  margin: 1.4rem 0;
+  padding: 0.9rem 1.1rem;
+  border-left: 4px solid var(--notice-border);
+  background: var(--notice-bg);
+}
+
+.contents ul {
+  columns: 2 16rem;
+  margin: 0;
+  padding: 0 0 1.4rem;
+  border-bottom: 1px solid var(--border);
+  list-style: none;
+}
+
+.contents a {
+  display: inline-block;
+  padding-block: 0.25rem;
+}
+
+.section {
+  margin-top: 2.6rem;
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.page h2 {
+  margin: 0 0 0.7rem;
+  font-size: 1.5rem;
+  font-weight: 720;
+  color: var(--brand-strong);
+}
+
+.section p,
+.section ul {
+  max-width: 44rem;
+}
+
+.section li {
+  margin-block: 0.25rem;
+}
+
+.points {
+  width: 100%;
+  margin: 1rem 0 1.5rem;
+  border-collapse: collapse;
+}
+
+.points thead th {
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.points tbody th {
+  padding: 0.7rem 1rem 0.7rem 0;
+  font-weight: 640;
+  text-align: left;
+}
+
+.points tbody th span {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  font-weight: 400;
+}
+
+.points tbody tr {
+  border-bottom: 1px solid var(--border);
+}
+
+.points td {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.points th:last-child,
+.points td {
+  width: 1%;
+  padding-left: 1rem;
+  text-align: right;
+}
+
+.classes {
+  display: flex;
+  gap: 2px;
+  max-width: none !important;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.classes li {
+  flex-basis: 0;
+  min-width: 0;
+  font-size: 0.92rem;
+}
+
+.classes li > span {
+  display: block;
+  height: 0.9rem;
+}
+
+.classes strong {
+  display: block;
+  margin-top: 0.4rem;
+}
+
+.dates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1rem 2rem;
+  margin: 0;
+}
+
+.dates dt {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.dates dd {
+  margin: 0;
+  font-weight: 640;
+}
+
+.citation {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.references {
+  margin-top: 3rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.references h2 {
+  font-size: 1.1rem;
+}
+
+@media (max-width: 40rem) {
+  .page {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .classes {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .classes li {
+    display: grid;
+    grid-template-columns: 1.4rem 1fr auto;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .classes strong {
+    margin-top: 0;
+  }
+}
