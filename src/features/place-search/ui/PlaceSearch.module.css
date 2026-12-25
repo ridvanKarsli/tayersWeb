@@ -1,0 +1,32 @@
+.option {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.05rem 0.75rem;
+  align-items: center;
+}
+
+.name {
+  font-weight: 620;
+}
+
+.context {
+  grid-row: 2;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+
+.risk {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.risk span {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+}
