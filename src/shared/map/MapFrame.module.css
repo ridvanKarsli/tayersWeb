@@ -1,0 +1,54 @@
+.frame,
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.canvas {
+  background: var(--map-sea);
+}
+
+.message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max-content;
+  max-width: min(22rem, calc(100% - 2rem));
+  margin: 0;
+  padding: 0.6rem 1rem;
+  transform: translate(-50%, -50%);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
+  text-align: center;
+}
+
+.incomplete {
+  top: 0.65rem;
+  max-width: min(24rem, calc(100% - 8rem));
+  transform: translateX(-50%);
+  border-left: 4px solid var(--notice-border);
+  background: var(--notice-bg);
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+/* Dar haritada ölçek çubuğu sol üsttedir. */
+@media (max-width: 40rem) {
+  .incomplete {
+    top: 3rem;
+  }
+}
+
+@media print {
+  .frame,
+  .canvas {
+    position: static;
+    height: auto;
+    break-inside: avoid;
+  }
+
+  .canvas {
+    background: none;
+  }
+}
