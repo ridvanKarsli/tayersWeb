@@ -1,0 +1,12 @@
+.option {
+  display: grid;
+}
+
+.option strong {
+  font-weight: 620;
+}
+
+.option span {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}

@@ -1,0 +1,106 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.table caption {
+  padding-bottom: 0.6rem;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+.table thead th {
+  padding: 0.3rem 0 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: right;
+  overflow-wrap: normal;
+  vertical-align: bottom;
+}
+
+.table thead th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+.table tbody th {
+  width: 48%;
+  padding: 0.3rem 0 0.55rem;
+  font-weight: 400;
+  text-align: left;
+}
+
+.table tbody tr {
+  border-bottom: 1px solid var(--border);
+}
+
+.table td {
+  padding-left: 0.5rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.table button {
+  width: 100%;
+  min-height: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 620;
+  text-align: left;
+  cursor: pointer;
+}
+
+.table button:hover {
+  text-decoration: underline;
+}
+
+.selected {
+  background: var(--brand-soft);
+}
+
+.bar {
+  display: flex;
+  gap: 1px;
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.bar span {
+  flex-basis: 0;
+}
+
+/* Dar ekranda büyük yazı: ilçe adı kendi satırına geçer. */
+@media (max-width: 18rem) {
+  .table,
+  .table caption,
+  .table thead,
+  .table tbody {
+    display: block;
+  }
+
+  .table tr {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+  }
+
+  .table tr > th:first-child {
+    grid-column: 1 / -1;
+    width: auto;
+  }
+
+  .table thead th,
+  .table td {
+    padding: 0.2rem 0 0.4rem;
+    text-align: left;
+  }
+}

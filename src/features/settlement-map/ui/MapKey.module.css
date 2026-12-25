@@ -1,0 +1,113 @@
+.key {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 4.4rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-m);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  box-shadow: var(--shadow-float);
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.key p {
+  margin: 0;
+  font-weight: 640;
+}
+
+.key ul {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0.3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.key li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dot,
+.ring,
+.forest {
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+}
+
+.dot {
+  border: 1px solid var(--map-point-stroke);
+}
+
+.ring {
+  border: 2px solid;
+  background: var(--map-point-hollow);
+}
+
+.forest {
+  border-radius: 2px;
+  background: var(--map-forest);
+  opacity: 0.75;
+}
+
+.key .size {
+  margin-top: 0.35rem;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 400;
+}
+
+/* Dar ekranda haritayı örtmesin: altında tek satır. */
+@media (max-width: 52rem) {
+  .key {
+    right: auto;
+    left: 0.5rem;
+    bottom: 1.9rem;
+    max-width: 58%;
+    padding: 0.45rem 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  .key ul {
+    grid-template-columns: auto auto;
+    gap: 0.1rem 0.7rem;
+  }
+
+  .key .size {
+    display: none;
+  }
+}
+
+@media (max-width: 18rem) {
+  .key {
+    bottom: 3.3rem;
+    max-width: none;
+  }
+
+  .key ul {
+    grid-template-columns: auto;
+  }
+}
+
+@media (forced-colors: active) {
+  .forest {
+    forced-color-adjust: none;
+  }
+}
+
+@media print {
+  .key {
+    position: static;
+    padding: 0.5rem 0;
+    box-shadow: none;
+  }
+
+  .key ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1rem;
+  }
+}

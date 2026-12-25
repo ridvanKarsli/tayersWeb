@@ -1,0 +1,10 @@
+.place {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.8rem;
+  font-size: 0.92rem;
+}
+
+.place a {
+  font-weight: 640;
+}

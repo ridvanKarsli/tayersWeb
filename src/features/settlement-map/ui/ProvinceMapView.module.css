@@ -1,0 +1,159 @@
+/*
+ * Geniş ekranda harita sayfayı kaplar; başlık ve araçlar solda tek kart gibi üstünde durur. Dar
+ * ekranda sıra: başlık ve arama, harita, araçlar. Kartın eni MapCanvas.tsx'teki PANEL_SPACE_PX ile
+ * aynıdır.
+ */
+.layout {
+  position: relative;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / 25rem;
+  height: calc(100dvh - var(--header-height));
+  min-height: 34rem;
+  padding: 1rem;
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+}
+
+.head,
+.tools {
+  position: relative;
+  min-width: 0;
+  padding-inline: 1.25rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
+}
+
+.head {
+  z-index: 2;
+  display: grid;
+  gap: 0.35rem;
+  padding-block: 1rem 0.9rem;
+  border-bottom: 0;
+  /* Alt kenarda gölge olmaz: araçlarla tek kart gibi durur. */
+  box-shadow: 0 -6px 18px rgb(17 35 30 / 0.06);
+  border-radius: var(--radius-l) var(--radius-l) 0 0;
+}
+
+.tools {
+  z-index: 1;
+  padding-block: 0 1rem;
+  border-top: 0;
+  border-radius: 0 0 var(--radius-l) var(--radius-l);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.tools > [role="tablist"] {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  margin-inline: -1.25rem;
+  padding-inline: 0.75rem;
+  background: var(--surface);
+}
+
+.breadcrumb {
+  font-size: 0.9rem;
+}
+
+.breadcrumb a {
+  color: var(--text-muted);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 760;
+  color: var(--brand-strong);
+}
+
+.summary {
+  margin: 0 0 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  margin: 1.4rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 52rem) {
+  .layout {
+    display: block;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .head,
+  .tools {
+    padding-inline: 1rem;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .map {
+    position: relative;
+    height: 62dvh;
+    min-height: 20rem;
+    border-block: 1px solid var(--border);
+  }
+
+  .tools {
+    overflow: visible;
+  }
+
+  .tools > [role="tablist"] {
+    margin-inline: -1rem;
+    padding-inline: 0.25rem;
+  }
+}
+
+@media print {
+  .layout {
+    display: block;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .map {
+    position: static;
+    height: auto;
+    min-height: 0;
+    margin-block: 0.75rem;
+  }
+
+  .head,
+  .tools {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .breadcrumb,
+  .search {
+    display: none;
+  }
+
+  /* Kâğıda süzgeç değil sonucu basılır: harita ve liste. */
+  .tools > [data-tab] {
+    display: none;
+  }
+
+  .tools > [data-tab="liste"] {
+    display: block !important;
+  }
+}

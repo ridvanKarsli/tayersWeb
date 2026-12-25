@@ -1,0 +1,125 @@
+.list {
+  margin: 0.7rem -0.6rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: 1.9rem minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0.1rem 0.35rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  border-radius: var(--radius-s);
+}
+
+.list li:hover {
+  background: var(--surface-sunken);
+}
+
+.list li.selected {
+  background: var(--brand-soft);
+}
+
+.rank {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.link {
+  display: grid;
+  padding-block: 0.2rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.name {
+  font-weight: 640;
+  overflow-wrap: anywhere;
+}
+
+.link:hover .name {
+  text-decoration: underline;
+}
+
+.line {
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+
+.score,
+.noScore {
+  min-width: 2.2rem;
+  padding: 0.15rem 0.35rem;
+  border-radius: var(--radius-s);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-variation-settings: "wdth" 92;
+  text-align: center;
+}
+
+.noScore {
+  color: var(--text-muted);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+.pin {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.pin:hover {
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+}
+
+.more {
+  display: grid;
+  width: 100%;
+  margin-top: 0.8rem;
+  padding: 0.6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 620;
+  cursor: pointer;
+}
+
+.more span {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.more:hover {
+  background: var(--surface-sunken);
+}
+
+@media print {
+  .list {
+    columns: 2;
+    column-gap: 2rem;
+    margin-inline: 0;
+  }
+
+  .list li {
+    break-inside: avoid;
+  }
+
+  .pin,
+  .more {
+    display: none;
+  }
+}
