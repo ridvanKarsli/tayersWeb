@@ -1,0 +1,25 @@
+.page {
+  width: 100%;
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+.page h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 2.6rem);
+  font-weight: 760;
+  color: var(--brand-strong);
+}
+
+.lead {
+  margin: 0.6rem 0 1.6rem;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+@media (max-width: 40rem) {
+  .page {
+    padding: 1.5rem 1rem 3rem;
+  }
+}

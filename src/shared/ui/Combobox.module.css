@@ -1,0 +1,113 @@
+.compact,
+.large {
+  position: relative;
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.large .label {
+  font-size: 0.95rem;
+}
+
+.field {
+  position: relative;
+}
+
+.field input {
+  width: 100%;
+  height: 2.75rem;
+  padding: 0 2.6rem 0 2.5rem;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-m);
+  background: var(--surface)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='7' cy='7' r='4.5' fill='none' stroke='%236f7f78' stroke-width='1.6'/%3E%3Cpath d='M10.5 10.5 14 14' stroke='%236f7f78' stroke-width='1.6'/%3E%3C/svg%3E")
+    no-repeat 0.8rem center / 1.05rem;
+  color: var(--text);
+  font: inherit;
+  /* 16 pikselden küçük yazıda iOS kutuya dokununca sayfayı büyütür. */
+  font-size: 1rem;
+  text-overflow: ellipsis;
+}
+
+.large input {
+  height: 3.4rem;
+  padding-left: 3rem;
+  border-width: 2px;
+  border-color: var(--brand);
+  background-position: 1rem center;
+  background-size: 1.25rem;
+  font-size: 1.08rem;
+}
+
+.field input::placeholder {
+  color: var(--text-faint);
+  opacity: 1;
+}
+
+.field input:hover {
+  border-color: var(--text-faint);
+}
+
+.large input:hover {
+  border-color: var(--brand-strong);
+}
+
+.field input:focus-visible {
+  border-color: var(--accent);
+}
+
+.clear {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.clear:hover {
+  color: var(--text);
+}
+
+.list {
+  position: absolute;
+  z-index: 30;
+  left: 0;
+  right: 0;
+  max-height: min(24rem, 60dvh);
+  margin: 0.35rem 0 0;
+  padding: 0.3rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
+  list-style: none;
+}
+
+.list li[role="option"] {
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+}
+
+.list li[aria-selected="true"] {
+  background: var(--brand-soft);
+}
+
+.empty {
+  padding: 0.55rem 0.65rem;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}

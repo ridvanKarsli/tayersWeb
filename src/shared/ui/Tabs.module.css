@@ -1,0 +1,39 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.list button {
+  flex: 1 1 auto;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.6rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 620;
+  cursor: pointer;
+}
+
+.list button:hover {
+  color: var(--text);
+}
+
+.list button[aria-selected="true"] {
+  border-bottom-color: var(--brand);
+  color: var(--brand-strong);
+}
+
+.panel {
+  padding-top: 0.9rem;
+}
+
+@media print {
+  .list {
+    display: none;
+  }
+}
